@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>जन्मदिन मुबारक हो, संजना ✨ | एक बेहद खास डिजिटल तोहफा</title>
+  <meta name="description" content="एक बेहद खास और प्यारी लड़की के लिए बनाया गया डिजिटल जन्मदिन उपहार। जन्मदिन मुबारक हो, संजना! 🎂💖">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Custom Cursor for Desktop -->
+  <div class="custom-cursor" id="customCursor"></div>
+  <div class="custom-cursor-follower" id="customCursorFollower"></div>
+
+  <!-- 1. PRELOADER -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-card">
+      <div class="preloader-logo">संजना</div>
+      <div class="loader-bar">
+        <div class="loader-progress" id="loaderProgress"></div>
+      </div>
+      <div class="loader-percent" id="loaderPercent">0%</div>
+    </div>
+  </div>
+
+  <!-- 2. INTRO TYPING OVERLAY -->
+  <div class="intro-overlay" id="introOverlay">
+    <canvas class="intro-sky" id="introSky"></canvas>
+    <div class="intro-text-container">
+      <p class="intro-message" id="introMessage"></p>
+    </div>
+  </div>
+
+  <!-- 3. STICKY NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <i data-lucide="sparkles" style="color: var(--accent-gold);"></i>
+        <span>संजना</span>
+      </a>
+      
+      <div class="nav-controls">
+        <!-- Theme Toggle Slider -->
+        <div class="theme-toggle" id="themeToggle" title="थीम बदलें">
+          <div class="theme-toggle-ball" id="themeToggleBall">
+            <i data-lucide="sun" id="themeIconSun" style="width:10px;height:10px;"></i>
+          </div>
+        </div>
+        
+        <!-- Music Control Button -->
+        <button class="music-toggle-btn" id="musicToggleBtn" title="संगीत शुरू/बंद करें">
+          <div class="visualizer-container">
+            <div class="visualizer-bar"></div>
+            <div class="visualizer-bar"></div>
+            <div class="visualizer-bar"></div>
+            <div class="visualizer-bar"></div>
+          </div>
+          <span id="musicToggleText">संगीत शुरू</span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress-bar" id="scrollProgress"></div>
+  </header>
+
+  <!-- 4. HERO SECTION -->
+  <section class="hero" id="home">
+    <canvas class="hero-particle-canvas" id="heroCanvas"></canvas>
+    
+    <div class="hero-content reveal">
+      <h1 class="hero-title">जन्मदिन मुबारक हो,<br><span>संजना</span> 🎂💖</h1>
+      
+      <!-- Interactive SVG Cake -->
+      <div class="cake-wrapper" id="cakeWrapper" title="कैंडल बुझाने के लिए केक पर टैप करें!">
+        <div class="cake-glow"></div>
+        <svg class="cake-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <!-- Stand -->
+          <path d="M20,80 L80,80 L70,85 L30,85 Z" fill="#ebd2ca" />
+          <rect x="45" y="80" width="10" height="12" fill="#d8b1a5" />
+          <path d="M35,92 L65,92 L60,95 L40,95 Z" fill="#d8b1a5" />
+          
+          <!-- Cake Base Layer -->
+          <rect x="25" y="55" width="50" height="25" rx="5" fill="#f8d7da" />
+          <!-- Cream drip -->
+          <path d="M25,62 Q30,66 35,62 Q40,66 45,62 Q50,66 55,62 Q60,66 65,62 Q70,66 75,62 L75,55 L25,55 Z" fill="#f5b8c1" />
+          
+          <!-- Cake Top Layer -->
+          <rect x="30" y="35" width="40" height="20" rx="4" fill="#fff" />
+          <!-- Chocolate Drip -->
+          <path d="M30,42 Q35,45 40,42 Q45,45 50,42 Q55,45 60,42 Q65,45 70,42 L70,35 L30,35 Z" fill="#ecc19c" />
+          
+          <!-- Strawberries/Toppings -->
+          <circle cx="35" cy="33" r="3" fill="#ff4d6d" />
+          <circle cx="50" cy="33" r="3" fill="#ff4d6d" />
+          <circle cx="65" cy="33" r="3" fill="#ff4d6d" />
+          
+          <!-- Candles -->
+          <!-- Left Candle -->
+          <rect x="38" y="20" width="3" height="13" fill="#e0a96d" />
+          <!-- Middle Candle -->
+          <rect x="49" y="16" width="3" height="17" fill="#ff7b90" />
+          <!-- Right Candle -->
+          <rect x="59" y="20" width="3" height="13" fill="#e0a96d" />
+          
+          <!-- Flames -->
+          <!-- Left Flame -->
+          <path class="flame" id="flameLeft" d="M39.5,13 C38,15 38,19 39.5,20 C41,19 41,15 39.5,13 Z" fill="#ffd700" />
+          <!-- Middle Flame -->
+          <path class="flame" id="flameMiddle" d="M50.5,8 C49,10 49,15 50.5,16 C52,15 52,10 50.5,8 Z" fill="#ffd700" />
+          <!-- Right Flame -->
+          <path class="flame" id="flameRight" d="M60.5,13 C59,15 59,19 60.5,20 C62,19 62,15 60.5,13 Z" fill="#ffd700" />
+        </svg>
+      </div>
+
+      <p class="hero-subtitle">
+        "आज का दिन आपकी खूबसूरत मुस्कान, आपके दयालु दिल और उस खुशी का जश्न मनाने के लिए है जो आप अपने आस-पास के सभी लोगों के जीवन में लाती हैं।"
+      </p>
+    </div>
+    
+    <div class="scroll-indicator">
+      <span>नीचे स्क्रॉल करें</span>
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PHOTO STORY SECTION (Memory Journey) -->
+  <section class="section" id="journey">
+    <div class="section-header reveal">
+      <span class="section-subtitle">यादों का सफर</span>
+      <h2 class="section-title">आपकी कुछ हसीन यादें 🌸</h2>
+    </div>
+    
+    <div class="memory-carousel-wrapper reveal">
+      <div class="memory-carousel" id="memoryCarousel">
+        
+        
+        <!-- Story Card 5 -->
+        <div class="memory-card">
+          <div class="memory-card-image-wrapper">
+            <img src="1000037989.jpg" alt="संजना की यादें 5" class="memory-card-image" loading="lazy">
+            <div class="memory-card-overlay"></div>
+          </div>
+          <div class="memory-card-caption">🌹 हर दिन में खुशियाँ और प्यार भरने वाली</div>
+        </div>
+
+        <!-- Story Card 6 -->
+        <div class="memory-card">
+          <div class="memory-card-image-wrapper">
+            <img src="1000037994.jpg" alt="संजना की यादें 6" class="memory-card-image" loading="lazy">
+            <div class="memory-card-overlay"></div>
+          </div>
+          <div class="memory-card-caption">⭐ सितारों से भी ज्यादा चमकने वाली</div>
+        </div>
+
+        <!-- Story Card 7 -->
+        <div class="memory-card">
+          <div class="memory-card-image-wrapper">
+            <img src="1000037996.jpg" alt="संजना की यादें 7" class="memory-card-image" loading="lazy">
+            <div class="memory-card-overlay"></div>
+          </div>
+          <div class="memory-card-caption">💫 सादगी और खूबसूरती का एक प्यारा रूप</div>
+        </div>
+
+        <!-- Story Card 8 -->
+        <div class="memory-card">
+          <div class="memory-card-image-wrapper">
+            <img src="1000037998.jpg" alt="संजना की यादें 8" class="memory-card-image" loading="lazy">
+            <div class="memory-card-overlay"></div>
+          </div>
+          <div class="memory-card-caption">🦋 दिल से सुंदर और अंदर-बाहर से प्यारी</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- 7. WHY YOU'RE SPECIAL SECTION -->
+  <section class="section" id="special">
+    <div class="section-header reveal">
+      <span class="section-subtitle">आपकी खूबियाँ</span>
+      <h2 class="section-title">आप हमारे लिए इतनी खास क्यों हैं 💫</h2>
+    </div>
+    
+    <div class="special-grid">
+      <!-- Card 1: Kindness -->
+      <div class="special-card reveal">
+        <div class="special-card-icon">🌸</div>
+        <h3 class="special-card-title">आपका दयालु स्वभाव</h3>
+        <p class="special-card-text">
+          आप में सभी को प्यार और सम्मान देने की एक अद्भुत क्षमता है। आपका दयालु दिल इस दुनिया के लिए एक अनमोल तोहफा है।
+        </p>
+      </div>
+      
+      <!-- Card 2: Beautiful Smile -->
+      <div class="special-card reveal reveal-delay-1">
+        <div class="special-card-icon">✨</div>
+        <h3 class="special-card-title">आपकी खूबसूरत मुस्कान</h3>
+        <p class="special-card-text">
+           आपकी मुस्कान में एक अनोखी चमक है। यह किसी भी महफ़िल में जान डाल देती है और किसी का भी दिन खुशहाल बना सकती है।
+        </p>
+      </div>
+      
+      <!-- Card 3: Positive Energy -->
+      <div class="special-card reveal reveal-delay-2">
+        <div class="special-card-icon">💫</div>
+        <h3 class="special-card-title">आपकी सकारात्मक ऊर्जा</h3>
+        <p class="special-card-text">
+          आप जहाँ भी जाती हैं, एक प्यारी सी सकारात्मकता बिखेर देती हैं। आपके साथ रहने से हर मुश्किल आसान और हर राह खूबसूरत लगती है।
+        </p>
+      </div>
+      
+      <!-- Card 4: Amazing Personality -->
+      <div class="special-card reveal reveal-delay-1">
+        <div class="special-card-icon">🌷</div>
+        <h3 class="special-card-title">आपका प्यारा व्यक्तित्व</h3>
+        <p class="special-card-text">
+          आप सादगी, बुद्धिमत्ता और जिंदादिली का एक अनोखा संगम हैं। आपका अपने प्रति सच्चा रहना ही आपकी सबसे बड़ी खूबसूरती है।
+        </p>
+      </div>
+      
+      <!-- Card 5: The Happiness You Spread -->
+      <div class="special-card reveal reveal-delay-2">
+        <div class="special-card-icon">💖</div>
+        <h3 class="special-card-title">खुशियाँ बाँटना</h3>
+        <p class="special-card-text">
+          आपकी हँसी दूसरों के चेहरे पर भी मुस्कान ला देती है। आपका साथ सुकून देता है और आपके होने मात्र से ही लम्हे हसीन हो जाते हैं।
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. BIRTHDAY LETTER SECTION -->
+  <section class="section letter-section" id="letter">
+    <div class="envelope-wrapper reveal" id="envelopeWrapper">
+      <div class="envelope">
+        <div class="envelope-left"></div>
+        <div class="envelope-right"></div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">💖</div>
+      </div>
+      
+      <!-- Letter Paper -->
+      <div class="letter-paper" id="letterPaper">
+        <h3 class="letter-title">प्रिय संजना,</h3>
+        <p class="letter-text">
+          आपके इस बेहद खास दिन पर, मैं आपके लिए ढेर सारी खुशियों, सफलता, हँसी, शांति और खूबसूरत यादों की कामना करता हूँ।<br><br>
+          आपके दिल का हर एक सपना सच हो। यह नया साल आपके जीवन में मुस्कुराने की अनगिनत वजहें लेकर आए और आपको वो सब मिले जिसकी आप हकदार हैं। आप बेहद अनमोल हैं और आपके जीवन में सब कुछ सर्वश्रेष्ठ होना चाहिए।
+        </p>
+      </div>
+    </div>
+  </section>
+  <p class="letter-instruction reveal">पत्र पढ़ने के लिए लिफाफे पर टैप करें 💌</p>
+
+  <!-- 9. DREAM & WISHES SECTION -->
+  <section class="section" id="wishes">
+    <div class="section-header reveal">
+      <span class="section-subtitle">एक दुआ मांगो</span>
+      <h2 class="section-title">सितारों की दुआएँ ⭐</h2>
+    </div>
+    
+    <div class="dream-sky reveal" id="dreamSky">
+      <canvas class="dream-stars-canvas" id="dreamCanvas"></canvas>
+      
+      <!-- Wish Stars -->
+      <div class="dream-star-node" style="top: 25%; left: 18%;" data-wish="खुशियाँ">
+        <div class="dream-star-ripple"></div>
+        <svg class="dream-star-icon" viewBox="0 0 24 24"><path d="M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z"/></svg>
+        <span class="dream-star-text">खुशियाँ</span>
+      </div>
+      
+      <div class="dream-star-node" style="top: 40%; left: 45%;" data-wish="सफलता">
+        <div class="dream-star-ripple" style="animation-delay: 1.5s;"></div>
+        <svg class="dream-star-icon" viewBox="0 0 24 24"><path d="M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z"/></svg>
+        <span class="dream-star-text">सफलता</span>
+      </div>
+      
+      <div class="dream-star-node" style="top: 20%; left: 75%;" data-wish="रोमांच">
+        <div class="dream-star-ripple" style="animation-delay: 0.8s;"></div>
+        <svg class="dream-star-icon" viewBox="0 0 24 24"><path d="M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z"/></svg>
+        <span class="dream-star-text">रोमांच</span>
+      </div>
+      
+      <div class="dream-star-node" style="top: 60%; left: 25%;" data-wish="आत्मविश्वास">
+        <div class="dream-star-ripple" style="animation-delay: 2.2s;"></div>
+        <svg class="dream-star-icon" viewBox="0 0 24 24"><path d="M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z"/></svg>
+        <span class="dream-star-text">आत्मविश्वास</span>
+      </div>
+      
+      <div class="dream-star-node" style="top: 70%; left: 70%;" data-wish="अच्छा स्वास्थ्य">
+        <div class="dream-star-ripple" style="animation-delay: 1.2s;"></div>
+        <svg class="dream-star-icon" viewBox="0 0 24 24"><path d="M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z"/></svg>
+        <span class="dream-star-text">अच्छा स्वास्थ्य</span>
+      </div>
+      
+      <div class="dream-star-node" style="top: 50%; left: 88%;" data-wish="सदा मुस्कुराहट">
+        <div class="dream-star-ripple" style="animation-delay: 0.3s;"></div>
+        <svg class="dream-star-icon" viewBox="0 0 24 24"><path d="M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z"/></svg>
+        <span class="dream-star-text">सदा मुस्कुराहट</span>
+      </div>
+
+      <div class="dream-star-node" style="top: 15%; left: 48%;" data-wish="हसीन यादें">
+        <div class="dream-star-ripple" style="animation-delay: 1.9s;"></div>
+        <svg class="dream-star-icon" viewBox="0 0 24 24"><path d="M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z"/></svg>
+        <span class="dream-star-text">हसीन यादें</span>
+      </div>
+      
+      <div class="dream-instructions">आसमान में दुआ भेजने के लिए किसी भी सितारे पर टैप करें 🌌</div>
+    </div>
+  </section>
+
+  <!-- 10. FINAL SURPRISE SECTION -->
+  <section class="final-surprise" id="surprise">
+    <canvas class="final-sky-canvas" id="finalSkyCanvas"></canvas>
+    
+    <div class="final-content">
+      
+      <!-- Step 1: Before this day ends... -->
+      <div class="surprise-step active" id="surpriseStep1">
+        <p class="surprise-quote">"इससे पहले कि यह दिन बीत जाए..."</p>
+      </div>
+      
+      <!-- Step 2: Never forget how special... -->
+      <div class="surprise-step" id="surpriseStep2">
+        <p class="surprise-quote">यह कभी मत भूलना कि आप कितनी खास और अनमोल हैं। 💖</p>
+      </div>
+      
+      <!-- Step 3: HBD Message and Button -->
+      <div class="surprise-step" id="surpriseStep3">
+        <h2 class="surprise-hbd">जन्मदिन मुबारक हो, संजना 🎂✨</h2>
+        <button class="wish-button" id="makeWishBtn">
+          जन्मदिन की एक दुआ मांगें 🌠
+        </button>
+      </div>
+      
+      <!-- Step 4: Final Blessing -->
+      <div class="surprise-step" id="surpriseStep4">
+        <p class="final-wish-reveal" id="finalWishText">
+          "ईश्वर करे कि यह साल आपके जीवन का सबसे खूबसूरत अध्याय बन जाए। 🌷✨"
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 11. FOOTER -->
+  <footer class="footer">
+    <p>&copy; 2026. संजना के इस खास दिन के लिए प्यार से बनाया गया। ✨</p>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="backToTop" title="ऊपर जाएँ">
+    <i data-lucide="chevron-up"></i>
+  </button>
+
+  <!-- Audio Element (Music track) -->
+  <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mp3">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- Fullscreen Fireworks Overlay Canvas -->
+  <canvas class="fireworks-canvas" id="fireworksCanvas"></canvas>
+
+  <!-- External Library: Confetti-JS -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Core JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
